@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Página</title><link rel="stylesheet" href="../sistema/base.css?v=8">
+<style>
+body{background:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,5vw,64px)}.top .lg svg{height:54px;width:auto;display:block}
+.hero{min-height:min(78vh,720px);display:grid;place-items:center;text-align:center;padding:40px clamp(18px,5vw,64px) 70px;background:var(--a);color:var(--m)}
+.hero .lgg svg{height:clamp(110px,18vw,170px);width:auto;margin:0 auto 34px}
+.hero .lgg svg{max-width:100%}.hero .lgg img{display:block;width:min(620px,100%);height:auto;margin:0 auto 30px}.hero.neon{background:var(--noche);color:#fff}
+.hero h1{font:400 clamp(2.1rem,5.4vw,4.2rem)/1.04 var(--t);letter-spacing:-.02em;max-width:17ch;margin:0 auto}
+.hero p{max-width:46ch;margin:18px auto 0;font-size:1.08rem;opacity:.86}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--m);color:var(--a);font-weight:600;text-decoration:none;font-size:1.02rem}
+.cta svg{width:20px;height:20px}
+.sec{max-width:1080px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(18px,5vw,64px)}
+.sec h2{font:400 clamp(1.6rem,3vw,2.3rem)/1.1 var(--t);margin-bottom:26px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tres div{border:1px solid var(--linea);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}.tres b{font-size:1.06rem;font-weight:600}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:var(--m);font-weight:600}
+.faq{display:grid;gap:10px}.faq details{border:1px solid var(--linea);border-radius:14px;padding:16px 18px}.faq summary{cursor:pointer;font-weight:600}.faq p{margin-top:8px;color:var(--gris)}
+.cierre{background:var(--m);text-align:center}.cierre .cta{background:var(--a);color:var(--m)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;padding:26px clamp(18px,5vw,64px);border-top:1px solid var(--linea);color:var(--gris);font-size:.92rem}
+@media(max-width:760px){.tres{grid-template-columns:1fr}.top .lg svg{height:44px}}
+</style></head><body>
+<header class="top"><a class="lg" id="lg" href="#" aria-label="Inicio"></a><a class="b" id="wa1" target="_blank" rel="noopener">Escribir</a></header>
+<section class="hero"><div><div class="lgg" id="lgg"></div><h1 id="h1"></h1><p id="sub"></p><a class="cta" id="wa2" target="_blank" rel="noopener"></a></div></section>
+<section class="sec"><h2 id="t3">Por qué elegirnos</h2><div class="tres" id="tres"></div></section>
+<section class="sec" style="padding-top:0"><h2>Preguntas frecuentes</h2><div class="faq" id="faq"></div></section>
+<section class="sec cierre"><h2 id="h2b"></h2><a class="cta" id="wa3" target="_blank" rel="noopener"></a></section>
+<footer><span id="pie"></span><span id="be"></span></footer>
+<script src="../sistema/lib/opentype.min.js?v=8"></script><script src="../sistema/fuentes.js?v=8"></script><script src="../sistema/be.js?v=8"></script><script src="../sistema/empresa.js?v=8"></script><script src="../sistema/marca-cliente/logo-kannu.js?v=8"></script><script src="../sistema/mimarca.js?v=8"></script><script src="../sistema/datos.js?v=8"></script>
+<script>
+coloresCliente();
+for(const [k,n] of [['texto','Marca Texto'],['medio','Marca Texto'],['titulo','Marca Titulo']]){ const f=new FontFace(n,`url(data:font/ttf;base64,${FUENTES64[k]})`,{weight:k==='medio'?'500 900':'400'}); document.fonts.add(f); f.load() }
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search), id=q.get('p')||'oficial', P=PAGINAS.find(x=>x.id===id)||PAGINAS[0], C=CLIENTES[P.id];
+const svg=(v,col)=>{ const l=LOGO.logos[v]; return `<svg viewBox="0 0 ${l.w} ${l.h}" fill="${col}" aria-hidden="true">${tintaLogo(l,col)}</svg>` };
+$('#lg').innerHTML=svg('horizontal',MC.p); $('#lgg').innerHTML=svg('imagotipo',MC.c);
+const neon=SIMBOLO.capas&&LC.neon, NOMBRE=SIMBOLO.capas?CFG.marca+' '+CFG.lema:CFG.marca;
+if(neon){ $('.hero').classList.add('neon'); document.documentElement.style.setProperty('--noche',mezcla(MC.p,'#000000',.8)); $('#lgg').innerHTML=`<img src="../sistema/${neon}" width="740" height="252" alt="${esc(NOMBRE)}">` }
+document.title=(P.id==='oficial'?NOMBRE:P.n+' · '+CFG.marca);
+$('#h1').textContent=C?C.promesa:neon?VOZ.frases[0]:CFG.lema||CFG.marca; $('#sub').textContent=C?C.aspira:VOZ.frases.slice(neon?1:0).join(' ');
+const camp=[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join(' / ');
+const msg=`Hola, vengo de la página "${P.n}"${camp?' ('+camp+')':''}. Quiero más información.`, wa='https://wa.me/'+CFG.telefono.replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+['#wa1','#wa2','#wa3'].forEach((s,i)=>{ const a=$(s); a.href=wa; if(i) a.innerHTML=ico+esc(P.cta) });
+const razones=C?C.ganchos:VOZ.frases.slice(0,3);
+$('#tres').innerHTML=razones.map((g,i)=>`<div><span class="num">${i+1}</span><b>${esc(g)}</b></div>`).join('');
+const faq=C?C.excusas.map(([a,b])=>['“'+a+'”',b]):[['¿Cuánto cuesta?','Escríbenos y te mandamos el precio el mismo día.'],['¿Dónde están?','En '+CFG.ciudad+'.'],['¿Cómo pago?','Con un anticipo para apartar la fecha y el saldo antes de la entrega.']];
+$('#faq').innerHTML=faq.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
+$('#h2b').textContent=C?C.ganchos[0]:'Hablemos hoy.'; $('#pie').textContent=NOMBRE+' · '+CFG.ciudad;
+$('#be').innerHTML='<span class="be-pie">Hecho con <b>BE SYSTEM</b> · BeGrow Team</span>';
+</script></body></html>
