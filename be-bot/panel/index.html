@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BE bot</title><meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("be-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"noche":"dia")}catch{}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--be:#EA5228;--be2:#BB4220;--f:#F6F6F4;--c:#fff;--t:#111;--g:#6b6b6b;--l:#e4e4e0;--in:#fff;--yo:#FDE7DF}
+html[data-tema=noche]{--f:#0d0d0d;--c:#171717;--t:#f2f2f2;--g:#a3a3a3;--l:#2b2b2b;--in:#1f1f1f;--yo:#3a1d13}
+body{font:500 15px/1.45 'BE Montserrat',Montserrat,Arial,sans-serif;background:var(--f);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+header.top{background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;box-shadow:inset 0 3px 0 var(--be)}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}.marca b{font-weight:800;font-size:18px;letter-spacing:.02em;white-space:nowrap}
+.marca small{color:var(--be);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw;display:block}
+.marca .tx{display:grid;line-height:1.1;min-width:0}
+nav.tabs{display:flex;gap:4px;margin-left:auto}nav.tabs[hidden]{display:none}
+nav.tabs button,.ic{background:none;border:0;color:#ccc;padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px}
+nav.tabs button[aria-current=true]{background:var(--be);color:#fff}
+.ic{padding:8px;display:grid;place-items:center}.ic svg{width:18px;height:18px}
+main{flex:1;padding:18px;max-width:1280px;width:100%;margin:0 auto}
+.caja{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:18px}
+h1{font-size:22px;font-weight:800;margin-bottom:6px}h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.g{color:var(--g);font-size:13px}
+.b{background:var(--be);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.b:hover{background:var(--be2)}.b.s{background:transparent;color:var(--t);border:1px solid var(--l)}.b.s:hover{border-color:var(--be);color:var(--be)}
+.b[disabled]{opacity:.5;cursor:default}
+label.f{display:grid;gap:5px;margin-bottom:12px;font-weight:700;font-size:13px}
+input,textarea,select{background:var(--in);border:1px solid var(--l);border-radius:10px;padding:10px 12px;width:100%;font-weight:500;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--be);outline-offset:-1px}
+.entrar{max-width:520px;margin:30px auto}
+.chats{display:grid;grid-template-columns:320px 1fr;gap:14px;height:calc(100vh - 140px);min-height:480px}
+.lista{overflow:auto;padding:8px}.lista .vacio{padding:20px;text-align:center}
+.co{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px;cursor:pointer}
+.co:hover,.co[aria-current=true]{background:var(--f)}
+.av{width:38px;height:38px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.co .tx{min-width:0;flex:1}.co b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co small{display:block;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.nl{background:var(--be);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:1px 7px}
+.al{color:var(--be);font-weight:700}
+.conv{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.conv header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--l);flex-wrap:wrap}
+.conv header .tx{flex:1;min-width:0}.conv header .tx b,.conv header .tx .g{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;padding:9px 12px;border-radius:12px;background:var(--f);white-space:pre-wrap;word-break:break-word}
+.m.out{align-self:flex-end;background:var(--yo)}.m small{display:block;color:var(--g);font-size:11px;margin-top:3px}
+.m.fallo{outline:1px solid #d33}
+.env{display:flex;gap:8px;padding:12px;border-top:1px solid var(--l);align-items:flex-end}.env textarea{min-height:44px;height:44px}
+.aviso{background:#FDE7DF;color:#7a2a12;border-radius:10px;padding:10px 12px;margin:10px 16px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+html[data-tema=noche] .aviso{background:#3a1d13;color:#F3A089}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13px}
+.sw input{appearance:none;width:40px;height:22px;border-radius:99px;background:var(--l);position:relative;padding:0;border:0;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked{background:var(--be)}.sw input:checked::after{left:21px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--l);vertical-align:top;font-size:14px}th{font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--f);border:1px solid var(--l);border-radius:99px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.rej{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{color:#1a7f37;font-weight:700}.mal{color:#c62828;font-weight:700}
+.demo{background:var(--be);color:#fff;text-align:center;font-weight:700;font-size:13px;padding:6px}
+footer.pie{display:flex;justify-content:center;padding:18px}footer.pie a{display:inline-flex;align-items:center;gap:8px;color:var(--g);font-weight:600;font-size:12px;text-decoration:none}
+.atras{display:none}
+@media (max-width:820px){
+ header.top{flex-wrap:wrap;padding:10px 14px}nav.tabs{margin-left:0;width:100%;order:3}nav.tabs button{flex:1}
+ main{padding:12px}.chats{grid-template-columns:1fr;height:calc(100vh - 170px)}
+ .chats.abierto .lista{display:none}.chats:not(.abierto) .conv{display:none}.atras{display:grid}
+ .rej{grid-template-columns:1fr}.m{max-width:88%}
+ .conv header .sw{width:100%;justify-content:flex-end}
+ .tbl{overflow:auto}
+}
+</style></head><body>
+<header class="top"><span class="marca" id="marca"></span>
+ <nav class="tabs" id="tabs" hidden><button data-tab="chats">Chats</button><button data-tab="solicitudes">Solicitudes</button><button data-tab="ajustes">Ajustes</button></nav>
+ <button class="ic" id="tema" aria-label="Cambiar a modo noche" title="Modo día / noche"></button></header>
+<div class="demo" id="demo" hidden>Estás viendo un ejemplo. Nada de esto es real ni se envía.</div>
+<main id="app"></main>
+<footer class="pie"><a href="https://belogos.netlify.app" target="_blank" rel="noopener" id="pie"></a></footer>
+<script src="../../sistema/be.js"></script>
+<script src="../../sistema/empresa.js"></script>
+<script>
+"use strict";
+/* BE bot · panel del equipo (BE SYSTEM · BeGrow Team). La conexión (link de Supabase y clave pública anon) se guarda en este navegador.
+   Los códigos del equipo se guardan solo mientras la pestaña esté abierta. Las claves secretas viven en Supabase, nunca aquí. */
+if(typeof BE==='undefined'||typeof beSello!=='function'||beSello()!=='1a04dbb') document.body.innerHTML='<p style="padding:40px;font:700 18px Arial">BE bot está bloqueado: la marca de BeGrow Team fue cambiada.</p>';
+const $=s=>document.querySelector(s), esc=beEsc;
+let EMP={}; try{ EMP={...(typeof EMPRESA_BASE!=='undefined'?EMPRESA_BASE:{}),...JSON.parse(localStorage.getItem('mi-empresa')||'{}')} }catch{}
+const ICO={luna:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',sol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',atras:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>'};
+const C={ sb:localStorage.getItem('bebot-sb')||'', key:localStorage.getItem('bebot-key')||'', cod:sessionStorage.getItem('bebot-cod')||'', adm:'' };
+const S={ tab:'chats', d:null, tel:null, demo:false, adminCfg:null, msg:'' };
+let nombre=()=> (S.d&&S.d.negocio)||EMP.marca||'';
+const botNombre=()=> nombre()&&nombre()!=='Tu Agencia'? 'BE bot · '+nombre() : 'BE bot';
+
+function pintaMarca(){ $('#marca').innerHTML=beSimbolo(34,'#fff','#000')+`<span class="tx"><b>BE bot</b><small>${esc(nombre()||'by BeGrow Team')}</small></span>`; document.title=botNombre(); $('#pie').innerHTML=beSimbolo(18)+'Hecho con BE bot · BeGrow Team' }
+function tema(t){ document.documentElement.dataset.tema=t; try{localStorage.setItem('be-tema',t)}catch{} $('#tema').innerHTML=t==='noche'?ICO.sol:ICO.luna; $('#tema').setAttribute('aria-label',t==='noche'?'Cambiar a modo día':'Cambiar a modo noche') }
+$('#tema').onclick=()=>tema(document.documentElement.dataset.tema==='noche'?'dia':'noche');
+
+/* ── Conexión con Supabase ── */
+async function rpc(f,args){
+ if(S.demo) return demoRpc(f,args);
+ const r=await fetch(C.sb.replace(/\/$/,'')+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ const j=await r.json().catch(()=>null); if(!r.ok) throw new Error(/codigo|clave/i.test(j?.message||'')?'Código incorrecto':(j?.message||'Error '+r.status)); return j }
+async function fn(ruta,body){
+ if(S.demo) return {ok:true,texto:'¡Hola! Claro que sí, ¿para qué fecha y cuántas personas serían?',faltan:[]};
+ const r=await fetch(C.sb.replace(/\/$/,'')+'/functions/v1/be-bot/'+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:C.cod,...body})});
+ const j=await r.json().catch(()=>({})); if(r.status===401) throw new Error('Código incorrecto'); if(!r.ok&&j.error) throw new Error(j.error); return j }
+
+async function cargar(){ try{ S.d=await rpc('bebot_leer',{p_codigo:C.cod}); S.msg=''; pintaMarca(); pintar() }catch(e){ S.msg=e.message; if(/Código/.test(e.message)){ C.cod=''; sessionStorage.removeItem('bebot-cod'); S.d=null } pintar() } }
+setInterval(()=>{ if(S.d&&!document.hidden&&S.tab!=='ajustes'&&!(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))) cargar() },10000);
+
+/* ── Vistas ── */
+const hora=t=>new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+function vEntrar(){ return `<section class="caja entrar"><h1>Entrar a ${esc(botNombre())}</h1><p class="g" style="margin-bottom:16px">Pega los datos de tu proyecto de Supabase (Project Settings → API). La clave anon es pública; las claves secretas van en Supabase, nunca aquí.</p>
+ <form id="fe"><label class="f">Link del proyecto<input id="esb" placeholder="https://xxxx.supabase.co" value="${esc(C.sb)}" autocomplete="off" required></label>
+ <label class="f">Clave pública (anon)<input id="ekey" value="${esc(C.key)}" autocomplete="off" required></label>
+ <label class="f">Código del equipo<input id="ecod" type="password" autocomplete="current-password" required></label>
+ ${S.msg?`<p class="mal" style="margin-bottom:10px">${esc(S.msg)}</p>`:''}
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b">Entrar</button><button class="b s" type="button" id="verdemo">Ver con un ejemplo</button></div></form>
+ <p class="g" style="margin-top:16px">¿Aún no lo tienes listo? Abre Claude Code en la carpeta BE_SYSTEM y dile "sigamos con BE bot".</p></section>` }
+
+function vChats(){ const d=S.d, cs=d.contactos||[], c=cs.find(x=>x.tel===S.tel), ms=(d.mensajes||[]).filter(m=>m.tel===S.tel);
+ const ult=t=>{ const m=(d.mensajes||[]).filter(x=>x.tel===t); return m[m.length-1] };
+ return `<div class="chats ${c?'abierto':''}"><section class="caja lista" aria-label="Conversaciones">${cs.length?cs.map(x=>{ const u=ult(x.tel); return `<button class="co" data-tel="${esc(x.tel)}" aria-current="${x.tel===S.tel}"><span class="av">${esc(ini(x.nombre||x.tel))}</span><span class="tx"><b>${esc(x.nombre||'+'+x.tel)}</b><small>${x.atencion?`<span class="al">${esc(x.atencion)}</span>`:esc(u?.texto||'')}</small></span>${x.no_leidos?`<span class="nl">${x.no_leidos}</span>`:''}</button>` }).join(''):'<p class="vacio g">Todavía no hay chats. Cuando alguien escriba al WhatsApp de la agencia, aparece aquí.</p>'}</section>
+ <section class="caja conv">${c?`<header><button class="ic atras" id="atras" aria-label="Volver a los chats" style="color:var(--t)">${ICO.atras}</button><span class="av">${esc(ini(c.nombre||c.tel))}</span><div class="tx"><b>${esc(c.nombre||'+'+c.tel)}</b><div class="g">+${esc(c.tel)} ${(c.etiquetas||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}</div></div>
+  <label class="sw"><input type="checkbox" id="botchat" ${c.bot_activo?'checked':''}> Bot en este chat</label></header>
+  ${c.atencion?`<div class="aviso"><span><b>Atender:</b> ${esc(c.atencion)}</span><button class="b s" id="atendido">Ya lo atendí</button></div>`:''}
+  <div class="msgs" id="msgs">${ms.map(m=>`<div class="m ${m.dir} ${m.estado==='failed'?'fallo':''}">${esc(m.texto||'['+m.tipo+']')}<small>${m.dir==='out'?({bot:'BE bot',equipo:'Equipo',plantilla:'Plantilla'}[m.origen]||'')+' · ':''}${hora(m.creado)}${m.estado==='failed'?' · no llegó'+(m.error?': '+esc(m.error):''):''}</small></div>`).join('')}</div>
+  <form class="env" id="fenv"><textarea id="txt" placeholder="Escribe aquí" title="Si escribes tú, el bot se pausa en este chat" aria-label="Mensaje"></textarea><button class="b s" type="button" id="sug" title="Claude propone una respuesta">Generar</button><button class="b">Enviar</button></form>`
+ :'<p class="g" style="padding:40px;text-align:center">Elige un chat para ver la conversación.</p>'}</section></div>` }
+
+const EST=['nueva','cotizada','confirmada','hecha','cancelada'], TIPO={solicitud:'Solicitud',cambio:'Cambio',queja:'Queja'};
+function vSolicitudes(){ const ss=S.d.solicitudes||[], cs=S.d.contactos||[];
+ return `<section class="caja"><h2>Solicitudes que armó el bot</h2><p class="g" style="margin-bottom:12px">Confirma precio y disponibilidad por el chat y cambia el estado aquí.</p>${ss.length?`<div class="tbl"><table><thead><tr><th>Cuándo</th><th>Cliente</th><th>Qué pidió</th><th>Estado</th></tr></thead><tbody>${ss.map(s=>{ const x=s.datos||{}, c=cs.find(k=>k.tel===s.tel);
+  const det=s.tipo==='solicitud'?[x.servicio,x.detalle,x.fecha&&('Fecha: '+x.fecha+(x.hora?' '+x.hora:'')),x.personas&&(x.personas+' personas'+(x.ninos?' + '+x.ninos+' niños':'')),x.desde&&('Desde: '+x.desde),x.nota].filter(Boolean).join(' · '):(x.cambio||x.detalle||'');
+  return `<tr><td>${hora(s.creado)}</td><td><button class="b s" style="padding:4px 10px" data-ir="${esc(s.tel)}">${esc(x.nombre||c?.nombre||'+'+s.tel)}</button></td><td><b>${TIPO[s.tipo]||s.tipo}</b><br>${esc(det)}</td><td><select data-sol="${s.id}" aria-label="Estado">${EST.map(e=>`<option ${e===s.estado?'selected':''}>${e}</option>`).join('')}</select></td></tr>` }).join('')}</tbody></table></div>`:'<p class="g">Aún no hay solicitudes.</p>'}</section>` }
+
+function vAjustes(){ const a=S.adminCfg;
+ if(!a) return `<section class="caja entrar"><h2>Ajustes de ${esc(botNombre())}</h2><p class="g" style="margin-bottom:14px">Para cambiar cómo responde el bot necesitas el código de administrador.</p><form id="fadm"><label class="f">Código de administrador<input id="acod" type="password" required></label>${S.msg?`<p class="mal" style="margin-bottom:10px">${esc(S.msg)}</p>`:''}<button class="b">Abrir ajustes</button></form></section>`;
+ return `<div class="rej"><section class="caja"><h2>Estado</h2>
+  <p style="margin-bottom:10px"><label class="sw"><input type="checkbox" id="ajbot" ${a.bot_activo?'checked':''}> Bot encendido</label></p>
+  <p style="margin-bottom:6px"><label class="sw"><input type="checkbox" id="ajprueba" ${a.modo_prueba?'checked':''}> Modo prueba</label></p>
+  <p class="g" style="margin-bottom:12px">En modo prueba el bot solo responde a estos números (con indicativo, sin +, uno por línea).</p>
+  <label class="f">Números de prueba<textarea id="ajtels">${esc((a.tels_prueba||[]).join('\n'))}</textarea></label>
+  <label class="f">Nombre de la agencia<input id="ajneg" value="${esc(a.negocio||EMP.marca||'')}"></label>
+  <label class="f">Zona horaria<input id="ajzona" value="${esc(a.zona||'America/Bogota')}"></label>
+  <button class="b s" id="revisar" type="button">Revisar conexión</button> <span id="rev" class="g"></span></section>
+ <section class="caja"><h2>Instrucciones del bot</h2><p class="g" style="margin-bottom:10px">Pega aquí el texto de be-bot/prompt/asistente.md ya lleno con tus tours, precios y reglas.</p>
+  <label class="f">Instrucciones<textarea id="ajprompt" style="min-height:300px">${esc(a.prompt||'')}</textarea></label>
+  <label class="f">Fotos que puede enviar (una por línea: nombre = link)<textarea id="ajfotos">${esc(Object.entries(a.fotos||{}).map(([k,v])=>k+' = '+v).join('\n'))}</textarea></label>
+  <button class="b" id="ajguardar" type="button">Guardar ajustes</button> <span id="ajok" class="g"></span></section></div>` }
+
+function pintar(){ pintaMarca(); const ent=!S.d; $('#tabs').hidden=ent; $('#demo').hidden=!S.demo;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab));
+ $('#app').innerHTML=ent?vEntrar():S.tab==='chats'?vChats():S.tab==='solicitudes'?vSolicitudes():vAjustes();
+ const m=$('#msgs'); if(m) m.scrollTop=m.scrollHeight }
+
+/* ── Acciones ── */
+document.addEventListener('submit',async e=>{ e.preventDefault(); const id=e.target.id;
+ if(id==='fe'){ C.sb=$('#esb').value.trim(); C.key=$('#ekey').value.trim(); C.cod=$('#ecod').value; if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(C.sb)){ S.msg='El link debe verse así: https://xxxx.supabase.co'; return pintar() } localStorage.setItem('bebot-sb',C.sb); localStorage.setItem('bebot-key',C.key); sessionStorage.setItem('bebot-cod',C.cod); S.demo=false; return cargar() }
+ if(id==='fenv'){ const t=$('#txt').value.trim(); if(!t) return; const b=e.target.querySelector('.b:not(.s)'); b.disabled=true; try{ const r=await fn('enviar',{tel:S.tel,texto:t}); if(r.ok===false) throw new Error(r.error||'No se pudo enviar'); if(S.demo) demoEnviar(t); await cargar() }catch(err){ alertar(err.message) } b.disabled=false }
+ if(id==='fadm'){ C.adm=$('#acod').value; try{ S.adminCfg=await rpc('bebot_admin_leer',{p_codigo:C.adm}); S.msg='' }catch(err){ S.msg=err.message } pintar() } });
+document.addEventListener('click',async e=>{ const t=q=>e.target.closest(q); let b;
+ if(b=t('[data-tab]')){ S.tab=b.dataset.tab; S.msg=''; return pintar() }
+ if(b=t('[data-tel]')){ S.tel=b.dataset.tel; pintar(); const c=S.d.contactos.find(x=>x.tel===S.tel); if(c&&c.no_leidos){ c.no_leidos=0; rpc('bebot_marcar_leido',{p_codigo:C.cod,p_tel:S.tel}).catch(()=>{}) } return }
+ if(b=t('[data-ir]')){ S.tab='chats'; S.tel=b.dataset.ir; return pintar() }
+ if(t('#atras')){ S.tel=null; return pintar() }
+ if(t('#verdemo')){ S.demo=true; S.d=demoDatos(); S.tel=null; return pintar() }
+ if(t('#atendido')){ await rpc('bebot_atendido',{p_codigo:C.cod,p_tel:S.tel}).catch(err=>alertar(err.message)); return cargar() }
+ if(b=t('#sug')){ b.disabled=true; b.textContent='Pensando…'; try{ const r=await fn('sugerir',{tel:S.tel,anterior:$('#txt').value}); $('#txt').value=r.texto||''; $('#txt').focus() }catch(err){ alertar(err.message) } b.disabled=false; b.textContent='Generar'; return }
+ if(t('#revisar')){ $('#rev').textContent='Revisando…'; try{ const r=await fn('estado',{}); $('#rev').innerHTML=r.faltan&&r.faltan.length?`<span class="mal">Faltan en Supabase: ${esc(r.faltan.join(', '))}</span>`:'<span class="ok">Conexión lista: no falta ninguna clave.</span>' }catch(err){ $('#rev').innerHTML=`<span class="mal">${esc(/fetch/i.test(err.message)?'No encuentro la función be-bot. Revisa que esté subida.':err.message)}</span>` } return }
+ if(t('#ajguardar')){ const fotos={}; for(const l of $('#ajfotos').value.split('\n')){ const m=l.match(/^\s*([^=]+?)\s*=\s*(https:\/\/\S+)\s*$/); if(m) fotos[m[1]]=m[2] }
+  const v={ bot_activo:$('#ajbot').checked, modo_prueba:$('#ajprueba').checked, tels_prueba:$('#ajtels').value.split(/[\s,]+/).map(x=>x.replace(/\D/g,'')).filter(x=>x.length>=10), negocio:$('#ajneg').value.trim()||'la agencia', zona:$('#ajzona').value.trim()||'America/Bogota', prompt:$('#ajprompt').value, fotos };
+  try{ for(const [k,x] of Object.entries(v)) await rpc('bebot_admin_guardar',{p_codigo:C.adm,p_cfg:k,p_valor:x}); S.adminCfg={...S.adminCfg,...v}; if(S.d) S.d.negocio=v.negocio; pintaMarca(); $('#ajok').innerHTML='<span class="ok">Guardado.</span>' }catch(err){ $('#ajok').innerHTML=`<span class="mal">${esc(err.message)}</span>` } } });
+document.addEventListener('change',async e=>{
+ if(e.target.id==='botchat'){ try{ await fn('bot',{tel:S.tel,activo:e.target.checked}); const c=S.d.contactos.find(x=>x.tel===S.tel); if(c) c.bot_activo=e.target.checked }catch(err){ alertar(err.message); e.target.checked=!e.target.checked } }
+ if(e.target.dataset.sol){ try{ await rpc('bebot_solicitud_estado',{p_codigo:C.cod,p_id:+e.target.dataset.sol,p_estado:e.target.value}); const s=S.d.solicitudes.find(x=>x.id==e.target.dataset.sol); if(s) s.estado=e.target.value }catch(err){ alertar(err.message) } } });
+document.addEventListener('keydown',e=>{ if(e.target.id==='txt'&&e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); $('#fenv').requestSubmit() } });
+function alertar(t){ const p=document.createElement('div'); p.textContent=t; p.setAttribute('role','status'); p.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;z-index:9;box-shadow:inset 0 -3px 0 #EA5228'; document.body.append(p); setTimeout(()=>p.remove(),4000) }
+
+/* ── Ejemplo para mostrar el panel sin conectar nada ── */
+function demoDatos(){ const h=Date.now(), t=m=>new Date(h-m*60000).toISOString();
+ return { negocio:EMP.marca&&EMP.marca!=='Tu Agencia'?EMP.marca:'Tu Agencia', modo_prueba:true, bot_activo:true,
+  contactos:[{tel:'573001112233',nombre:'Laura Gómez',bot_activo:true,no_leidos:2,etiquetas:['familia'],atencion:null,actualizado:t(3)},{tel:'14155550123',nombre:'Mark Davis',bot_activo:false,no_leidos:0,etiquetas:['extranjero'],atencion:'Pidió hablar con una persona',actualizado:t(40)},{tel:'573104445566',nombre:'Andrés Ruiz',bot_activo:true,no_leidos:0,etiquetas:[],atencion:null,actualizado:t(300)}],
+  mensajes:[{id:1,tel:'573001112233',dir:'in',texto:'Hola, quiero un tour a las islas para el sábado',origen:'cliente',creado:t(9)},{id:2,tel:'573001112233',dir:'out',texto:'¡Hola Laura! Con gusto. ¿Cuántas personas van y si hay niños?',origen:'bot',estado:'read',creado:t(8)},{id:3,tel:'573001112233',dir:'in',texto:'Somos 2 adultos y 2 niños',origen:'cliente',creado:t(4)},{id:4,tel:'573001112233',dir:'in',texto:'Estamos en el hotel del centro',origen:'cliente',creado:t(3)},
+   {id:5,tel:'14155550123',dir:'in',texto:'Hi, I need a transfer from the airport tonight',origen:'cliente',creado:t(45)},{id:6,tel:'14155550123',dir:'out',texto:'Sure! A person from our team will write to you shortly.',origen:'bot',estado:'delivered',creado:t(44)},
+   {id:7,tel:'573104445566',dir:'in',texto:'¿Cuánto vale el traslado al aeropuerto para 3?',origen:'cliente',creado:t(305)},{id:8,tel:'573104445566',dir:'out',texto:'Te confirmo el valor en un momento. ¿Para qué día y hora es tu vuelo?',origen:'bot',estado:'read',creado:t(304)}],
+  solicitudes:[{id:1,tel:'573104445566',tipo:'solicitud',estado:'cotizada',creado:t(300),datos:{servicio:'traslado',detalle:'Hotel → aeropuerto',fecha:'viernes',hora:'5:00 a. m.',personas:3,nombre:'Andrés Ruiz',desde:'Hotel del centro'}},{id:2,tel:'573001112233',tipo:'solicitud',estado:'nueva',creado:t(2),datos:{servicio:'tour',detalle:'Tour islas',fecha:'sábado',personas:2,ninos:2,nombre:'Laura Gómez',desde:'Hotel del centro'}}] } }
+let demoId=100;
+function demoEnviar(t){ S.d.mensajes.push({id:++demoId,tel:S.tel,dir:'out',texto:t,origen:'equipo',estado:'sent',creado:new Date().toISOString()}); const c=S.d.contactos.find(x=>x.tel===S.tel); if(c) c.bot_activo=false }
+function demoRpc(f,a){ if(f==='bebot_leer') return S.d; if(f==='bebot_admin_leer') return {bot_activo:true,modo_prueba:true,tels_prueba:['573000000000'],negocio:S.d.negocio,zona:'America/Bogota',prompt:'(Aquí va el texto de prompt/asistente.md)',fotos:{}};
+ if(f==='bebot_atendido'){ const c=S.d.contactos.find(x=>x.tel===a.p_tel); if(c) c.atencion=null } return 'ok' }
+const cargarOrig=cargar; cargar=async()=>{ if(S.demo){ pintar(); return } return cargarOrig() };
+
+tema(document.documentElement.dataset.tema||'dia');
+if(new URLSearchParams(location.search).has('ejemplo')){ S.demo=true; S.d=demoDatos() }
+if(!S.demo&&C.sb&&C.key&&C.cod) cargar(); else pintar();
+</script></body></html>
