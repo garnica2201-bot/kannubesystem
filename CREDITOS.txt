@@ -1,0 +1,12 @@
+BE SYSTEM · BeGrow Team
+
+El nombre BE SYSTEM y el imagotipo Be son de BeGrow Team.
+
+Librerías y letras que usa el sistema, con su licencia:
+- Three.js (MIT): visor 3D del logo y las piezas
+- Lucide (ISC): íconos
+- opentype.js (MIT): letras convertidas en trazos
+- qrcode-generator (MIT): códigos QR de las tarjetas
+- imagetracerjs (Unlicense, dominio público): convierte el logo subido en vector
+- Montserrat (SIL Open Font License 1.1): letra de BE SYSTEM
+- Hanken Grotesk, Bodoni Moda y Cinzel (SIL Open Font License 1.1): letras del sistema y del brand book

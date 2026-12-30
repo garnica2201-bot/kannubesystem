@@ -1,0 +1,11 @@
+BE SYSTEM · Licencia de uso
+Producto de BeGrow Team.
+
+1. BE SYSTEM se entrega para que la empresa que lo recibe lo use con su propia marca, sus datos y sus servicios.
+2. El nombre BE SYSTEM, el imagotipo Be, la firma "BE SYSTEM" y el pie "Hecho con BE SYSTEM · BeGrow Team" son de BeGrow Team. No se pueden quitar, cambiar, tapar ni esconder.
+3. Si la marca de BE SYSTEM se cambia o se quita, el sistema se bloquea solo.
+4. El sistema no se puede revender, copiar para otras empresas ni publicar como producto propio sin permiso escrito de BeGrow Team.
+5. El contenido de la empresa (logo, textos, precios, reservas) es de la empresa.
+6. Las librerías de terceros que trae el sistema tienen sus propias licencias (ver CREDITOS.txt).
+
+Para cambios de licencia o soporte: BeGrow Team.
